@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: fact_deliveries
+    description: "Факты доставок"
+    columns:
+      - name: delivery_id
+        tests: [unique, not_null]
+      - name: order_id
+        tests: [not_null]
+
+  - name: fact_fulfillment
+    description: "Факты отгрузок"
+    columns:
+      - name: fulfillment_id
+        tests: [unique, not_null]
+      - name: order_id
+        tests: [not_null]

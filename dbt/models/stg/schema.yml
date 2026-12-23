@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_deliveries
+    description: "Очищенные доставки"
+    columns:
+      - name: delivery_id
+        tests: [unique, not_null]
+      - name: order_id
+        tests: [not_null]
+      - name: delivery_date
+        tests: [not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['pending', 'in_transit', 'delivered', 'returned', 'cancelled']
+
+  - name: stg_fulfillment
+    description: "Очищенные отгрузки"
+    columns:
+      - name: fulfillment_id
+        tests: [unique, not_null]
+      - name: order_id
+        tests: [not_null]
+
+  - name: stg_warehouses
+    description: "Очищенные склады"
+    columns:
+      - name: warehouse_id
+        tests: [unique, not_null]

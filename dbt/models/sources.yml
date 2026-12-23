@@ -1,0 +1,33 @@
+version: 2
+
+sources:
+  - name: raw_logistics
+    description: "Сырые данные логистики из WMS/TMS"
+    database: "{{ env_var('DWH_DB', 'dwh') }}"
+    schema: raw
+    tables:
+      - name: deliveries
+        description: "Доставки"
+        loaded_at_field: _loaded_at
+        freshness:
+          warn_after: {count: 12, period: hour}
+          error_after: {count: 24, period: hour}
+        columns:
+          - name: delivery_id
+            tests: [unique, not_null]
+          - name: order_id
+            tests: [not_null]
+          - name: delivery_date
+            tests: [not_null]
+      - name: fulfillment
+        description: "Отгрузки"
+        columns:
+          - name: fulfillment_id
+            tests: [unique, not_null]
+          - name: order_id
+            tests: [not_null]
+      - name: warehouses
+        description: "Склады"
+        columns:
+          - name: warehouse_id
+            tests: [unique, not_null]

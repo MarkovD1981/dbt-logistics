@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: mart_logistics_delivery
+    description: "Витрина доставок"
+    columns:
+      - name: delivery_id
+        tests: [unique, not_null]
+      - name: order_id
+        tests: [not_null]
+
+  - name: mart_logistics_delivery_cost
+    description: "Витрина стоимости доставки по дням"
+    columns:
+      - name: date_id
+        tests: [not_null]
+      - name: total_delivery_cost
+        tests: [not_null]
+
+  - name: mart_logistics_fulfillment
+    description: "Витрина отгрузок"
+    columns:
+      - name: fulfillment_id
+        tests: [unique, not_null]
+      - name: order_id
+        tests: [not_null]
