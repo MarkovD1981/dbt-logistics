@@ -8,5 +8,5 @@ select
     f.warehouse_id,
     w.name as warehouse_name
 from {{ ref('stg_fulfillment') }} f
-left join {{ ref('stg_warehouses') }} w on f.warehouse_id = w.warehouse_idy
+left join {{ ref('stg_warehouses') }} w on f.warehouse_id = w.warehouse_id
 
