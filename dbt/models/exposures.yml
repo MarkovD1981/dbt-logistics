@@ -1,0 +1,14 @@
+version: 2
+
+exposures:
+  - name: logistics_delivery_dashboard
+    type: dashboard
+    maturity: high
+    description: "Дашборд доставок"
+    depends_on:
+      - ref('mart_logistics_delivery')
+      - ref('mart_logistics_delivery_cost')
+    owner:
+      name: "Logistics Team"
+      email: "logistics@example.com"
+    url: "http://localhost:3000/dashboard/logistics-delivery"
